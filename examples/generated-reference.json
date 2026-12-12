@@ -1,0 +1,30 @@
+{
+  "description": "Default chat routes from config/projects.ts",
+  "sample": [
+    {
+      "projectId": "itsd",
+      "appName": "sd_chat",
+      "chatPath": "/run_sse"
+    },
+    {
+      "projectId": "collab",
+      "appName": "collab_chat",
+      "chatPath": "/run_sse"
+    },
+    {
+      "projectId": "ikb",
+      "appName": "rag_agent",
+      "chatPath": "/run_sse"
+    },
+    {
+      "projectId": "daa",
+      "appName": "data_analysis",
+      "chatPath": "/run_sse"
+    },
+    {
+      "projectId": "jml",
+      "appName": "jml_chat",
+      "chatPath": "/run_sse"
+    }
+  ]
+}
