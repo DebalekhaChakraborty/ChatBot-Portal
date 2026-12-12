@@ -20,7 +20,9 @@ export const PROJECTS: AdkProject[] = [
     id: "collab",
     name: "Intelligent Collaboration Support",
     description: "AI-assisted support for Slack, Webex, OneDrive, SharePoint, and shared-drive workflows.",
-    apiBaseUrl: process.env.NEXT_PUBLIC_COLLAB_API_BASE_URL || "http://localhost:8000",
+    // Collaboration Support runs independently from Service Desk. Its local
+    // launcher uses port 8443, allowing both services to run at once.
+    apiBaseUrl: process.env.NEXT_PUBLIC_COLLAB_API_BASE_URL || "http://localhost:8443",
     chatPath: "/run_sse",
     appName: "collab_chat",
   },

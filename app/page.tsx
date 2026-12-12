@@ -126,7 +126,11 @@ export default function HomePage() {
 
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [sessionId] = useState(() => crypto.randomUUID());
+  // Never reuse an ADK session across agents. This keeps the Service Desk and
+  // Collaboration Support conversations isolated even though they share this UI.
+  const [sessionIds] = useState<Record<string, string>>(() =>
+    Object.fromEntries(PROJECTS.map((project) => [project.id, crypto.randomUUID()]))
+  );
 
   const chatScrollRef = useRef<HTMLDivElement | null>(null);
 
@@ -343,7 +347,7 @@ export default function HomePage() {
         body: JSON.stringify({
           projectId,
           message: msg,
-          sessionId,
+          sessionId: sessionIds[projectId] || crypto.randomUUID(),
           persona,
           filePath,
         }),
